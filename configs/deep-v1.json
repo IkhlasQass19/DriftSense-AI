@@ -1,0 +1,17 @@
+{
+  "version": "fd001-deep-v1",
+  "seed": 42,
+  "window": 8,
+  "hidden": 32,
+  "bottleneck": 4,
+  "healthy_cycles": 20,
+  "healthy_quantile": 0.99,
+  "horizon": 30,
+  "rul_scale": 125,
+  "autoencoder_epochs": 25,
+  "temporal_epochs": 24,
+  "forecast_loss_weight": 0.5,
+  "batch_size": 128,
+  "learning_rate": 0.002,
+  "cpu_threads": 1
+}

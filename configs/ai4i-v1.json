@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "train_last_udi": 6000,
+  "calibration_last_udi": 8000,
+  "forest": {"n_estimators": 120, "max_depth": 10, "min_samples_leaf": 3, "n_jobs": 1}
+}
