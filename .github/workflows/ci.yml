@@ -1,0 +1,61 @@
+name: Validate
+on:
+  push:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: driftsense
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      TEST_POSTGRES_URL: postgresql://postgres:ci-only@127.0.0.1:5432/driftsense
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m driftsense.manifest
+      - run: python -m pytest
+      - run: python -m driftsense.report && git diff --exit-code reports/comparison.json
+  console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - working-directory: dashboard
+        run: npm ci && npm run build && npm run typecheck
+  compose:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build
+      - name: Exercise the dashboard and a persisted prediction
+        run: |
+          curl --retry 60 --retry-all-errors --retry-delay 2 --fail --silent http://127.0.0.1:3000/ -o /dev/null
+          python scripts/smoke.py
+      - if: failure()
+        run: docker compose logs --tail=80
+      - if: always()
+        run: docker compose down -v
