@@ -1,0 +1,91 @@
+{
+  "model_version": "fd001-classical-v1-bb72b32ba292-deep-401857a1d5",
+  "replay_unit": 28,
+  "initial_cycles": 0,
+  "stored_cycles": 165,
+  "source_final_cycle": 165,
+  "completed_life": true,
+  "model_count_in_dashboard": 14,
+  "checked_endpoints": [
+    "health",
+    "dashboard",
+    "dashboard proxy",
+    "models",
+    "replay",
+    "units",
+    "history",
+    "events retry",
+    "batch retry"
+  ],
+  "checked_every_row": [
+    "forecast channel completeness and finiteness",
+    "RUL interval ordering",
+    "risk range",
+    "sensor SHAP plus context and base reconstructs RF RUL"
+  ],
+  "first_joint_only_advance_warning_in_horizon": {
+    "cycle": 137,
+    "observed_cycles_to_failure": 28,
+    "joint_score": 44.360203816992446,
+    "joint_threshold": 41.04614221903354,
+    "max_abs_sensor_z": 3.17641484141431,
+    "max_abs_sensor_z_threshold": 4.284254743788868,
+    "risk_horizon_cycles": 30,
+    "model_risk_score": 0.00659106334658342,
+    "rul_cycles": 52.780568245512114,
+    "rul_interval_cycles": [
+      2.4192582273772274,
+      103.141878263647
+    ],
+    "shap_reconstructed_rul_cycles": 52.78056824551217,
+    "shap_absolute_additivity_error": 5.684341886080802e-14,
+    "largest_abs_sensor_contribution": "s9",
+    "forecast_source": "lstm",
+    "forecast_channels": 21
+  },
+  "joint_only_advance_warning_cycles": 16,
+  "latest_prediction": {
+    "cycle": 165,
+    "observed_cycles_to_failure": 0,
+    "joint_score": 106.36333677883191,
+    "joint_threshold": 41.04614221903354,
+    "max_abs_sensor_z": 5.0768193461417015,
+    "max_abs_sensor_z_threshold": 4.284254743788868,
+    "risk_horizon_cycles": 30,
+    "model_risk_score": 1.0,
+    "rul_cycles": 5.261779020885937,
+    "rul_interval_cycles": [
+      0.0,
+      55.623089039020826
+    ],
+    "shap_reconstructed_rul_cycles": 5.261779020885783,
+    "shap_absolute_additivity_error": 1.545430450278218e-13,
+    "largest_abs_sensor_contribution": "s4",
+    "forecast_source": "lstm",
+    "forecast_channels": 21
+  },
+  "resumed_after_completion_without_duplicate": true,
+  "postgres_check": {
+    "row_count": 165,
+    "distinct_cycles": 165,
+    "first_cycle": 1,
+    "last_cycle": 165,
+    "database_version": "16.2"
+  },
+  "exercise": "Direct-process deployment of production Next.js build, FastAPI/Uvicorn and PostgreSQL. Separate HTTP client through the dashboard proxy. The selected engine illustrates a held-out joint-only warning.",
+  "interactive_browser_check": {
+    "browser": "Chromium via Playwright",
+    "rendered_plotly_graphs": 3,
+    "experiment_table_rows": 14,
+    "sensor_selection_verified": true,
+    "monitor_fleet_experiments_navigation": true,
+    "step_replayed_another_engine": true,
+    "page_errors": 0
+  },
+  "seeded_deployment_check": {
+    "first_launch_engine": 28,
+    "showcase_cycle": 137,
+    "initializer_idempotent": true,
+    "resumed_to_observed_failure_cycle": 165
+  }
+}

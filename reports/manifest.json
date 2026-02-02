@@ -1,0 +1,16 @@
+{
+  "artifacts/ai4i/forest.joblib": "4b712bc8092f9ea759c2ce557f144244847b2bcad93fc8e3fe8546111f7946d7",
+  "artifacts/ai4i/logistic.joblib": "90d2b5d48de648d604ff979079aa98d6ef422a0b79377ab8f30e75825fb8ae77",
+  "artifacts/classical/bundle.joblib": "9feb6e6a5b5b67ea40256cc2013617d8c41958561b50fac4e84c03fb056505a3",
+  "artifacts/classical/xgb_risk.ubj": "0347a4ca8dabc2a826cadc4ff67c89bd2d6fa6f3fb2a549d97df1ca026a082ba",
+  "artifacts/classical/xgb_rul.ubj": "24150a9858fb939c691623b3e68b8237d0185140802c4cc673a74e6d4631506a",
+  "artifacts/deep/checkpoint.pt": "401857a1d5936fe5e1a5021e4c71d1da0b8ababe686b4a7d7755902b4d6f5f4d",
+  "configs/ai4i-v1.json": "56f1daeb7618382fc8cdc6e07374d32d32560da4a45d3b1992196dc34e552c90",
+  "configs/classical-v1.json": "2ce87d558b604822885d7a7b914b3d9a30d84b1d95c25497acbd38ebffdb14f1",
+  "configs/deep-v1.json": "38835e08988e9e8bb6971f079c1be385681caea616dc8b670f0c802eac48b7ff",
+  "reports/ai4i.json": "a37480c613a032852ba2aa64edce0429be5d7adf9df8478fde763ef400175835",
+  "reports/classical.json": "2f00dc618c3bd44bd0501d87cfc875ba433326c6380874cfaf20c54fc4d71325",
+  "reports/comparison.json": "e4346aa05bccb541d499df2c049415e871118e7802596d7f343185d7e5ca9069",
+  "reports/deep.json": "5f7b287b772e872a37d29ff9e0f36f70f34e097a8cb980da6111042829e1be8c",
+  "reports/official_endpoints.json": "a90a76f673391faf3576cdd195bd1a6bc064baa4c9013cecfe81590c7e93956b"
+}
