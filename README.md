@@ -1,5 +1,7 @@
 # DriftSense AI
 
+[2027 roadmap](ROADMAP.md)
+
 Can a group of sensors reveal a fault while every individual reading is still within its usual range? DriftSense replays simulated turbofan telemetry one cycle at a time. A FastAPI service estimates remaining useful life (RUL), forecasts the next readings and records which sensors contributed to each forest estimate.
 
 On **engine 28 at cycle 137**, the joint sensor distance crossed its warning threshold **28 cycles before simulated failure**. All individual sensors were still inside their calibrated bands. Across 20 held-out engines, this happened on 39 pre-failure cycles across five engines. The joint detector also raised 80 alarms outside the 30-cycle warning horizon. The dashboard opens on engine 28 so you can inspect the readings behind that tradeoff. [Experiment report (PDF)](reports/DriftSense-Results.pdf) · [Results by detector](reports/results.md)
