@@ -34,6 +34,18 @@ def evidence(row, final_cycle):
     }
 
 
+def warning_events(rows):
+    """Group adjacent flagged cycles into inclusive warning intervals."""
+    events = []
+    for row in rows:
+        cycle = row["cycle"]
+        if events and cycle == events[-1]["last_cycle"] + 1:
+            events[-1]["last_cycle"] = cycle
+        else:
+            events.append({"first_cycle": cycle, "last_cycle": cycle})
+    return events
+
+
 def read_history(api, unit):
     rows, cursor = [], ""
     while True:
@@ -103,7 +115,9 @@ def smoke(api, ui, unit, full):
         "checked_every_row": ["forecast channel completeness and finiteness", "RUL interval ordering",
                               "risk range", "sensor SHAP plus context and base reconstructs RF RUL"],
         "first_joint_only_advance_warning_in_horizon": evidence(joint_only[0], final_cycle) if joint_only else None,
-        "joint_only_advance_warning_cycles": len(joint_only), "latest_prediction": evidence(latest, final_cycle),
+        "joint_only_advance_warning_cycles": len(joint_only),
+        "joint_only_advance_warning_events": warning_events(joint_only),
+        "latest_prediction": evidence(latest, final_cycle),
     }
 
 
