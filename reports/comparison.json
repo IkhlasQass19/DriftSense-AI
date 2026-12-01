@@ -1,0 +1,677 @@
+{
+  "splits": {
+    "train": [
+      2,
+      4,
+      6,
+      7,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      21,
+      23,
+      24,
+      31,
+      32,
+      33,
+      35,
+      36,
+      37,
+      41,
+      42,
+      44,
+      45,
+      48,
+      49,
+      50,
+      54,
+      55,
+      56,
+      59,
+      61,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      73,
+      74,
+      75,
+      76,
+      78,
+      83,
+      84,
+      85,
+      86,
+      88,
+      89,
+      90,
+      91,
+      92,
+      94,
+      96,
+      97,
+      99
+    ],
+    "calibration": [
+      1,
+      8,
+      11,
+      18,
+      27,
+      29,
+      30,
+      38,
+      39,
+      40,
+      46,
+      47,
+      58,
+      71,
+      77,
+      79,
+      80,
+      81,
+      87,
+      95
+    ],
+    "test": [
+      3,
+      5,
+      19,
+      22,
+      25,
+      26,
+      28,
+      34,
+      43,
+      51,
+      52,
+      53,
+      57,
+      60,
+      62,
+      72,
+      82,
+      93,
+      98,
+      100
+    ]
+  },
+  "rows": {
+    "train": 12915,
+    "calibration": 3864,
+    "test": 3852
+  },
+  "signature": {
+    "joint_only_cycles": 119,
+    "joint_only_pre_failure_cycles": 39,
+    "joint_only_negative_cycles": 80,
+    "joint_only_pre_failure_units": 5,
+    "marginal_threshold": 4.284254743788868,
+    "joint_threshold": 41.04614221903354,
+    "examples": [
+      {
+        "unit": 28,
+        "cycle": 137,
+        "remaining_life": 28,
+        "joint_score": 44.360203816992446,
+        "largest_abs_z": 3.17641484141431
+      },
+      {
+        "unit": 52,
+        "cycle": 183,
+        "remaining_life": 30,
+        "joint_score": 61.82676820465969,
+        "largest_abs_z": 3.79239862069229
+      },
+      {
+        "unit": 60,
+        "cycle": 145,
+        "remaining_life": 27,
+        "joint_score": 63.856466669472375,
+        "largest_abs_z": 3.654849326953042
+      },
+      {
+        "unit": 93,
+        "cycle": 143,
+        "remaining_life": 12,
+        "joint_score": 48.32726229584967,
+        "largest_abs_z": 4.025585248994401
+      },
+      {
+        "unit": 100,
+        "cycle": 172,
+        "remaining_life": 28,
+        "joint_score": 43.04028965076661,
+        "largest_abs_z": 3.9133451342428023
+      }
+    ]
+  },
+  "interval": {
+    "nominal": 0.9,
+    "radius_cycles": 50.36131001813489,
+    "cycle_pooled_coverage": 0.8408618899273105,
+    "one_cycle_per_engine_coverage": 0.75,
+    "mean_width_cycles": 95.09208703524683
+  },
+  "explanations": {
+    "sample_rows": 160,
+    "target": "RF predicted remaining cycles",
+    "method": "SHAP TreeExplainer, tree_path_dependent",
+    "base": 113.0626516324687,
+    "mean_absolute_grouped_sensor_shap": {
+      "s1": 0.0,
+      "s2": 2.2050547134274523,
+      "s3": 1.319745594323759,
+      "s4": 9.093962045435498,
+      "s5": 0.0,
+      "s6": 0.04295698867388128,
+      "s7": 1.0060649501138208,
+      "s8": 1.3822902953741105,
+      "s9": 4.642697869065301,
+      "s10": 0.0,
+      "s11": 4.889355860117599,
+      "s12": 4.038688687051608,
+      "s13": 1.3531688720891026,
+      "s14": 3.3912159848199908,
+      "s15": 6.963991821215879,
+      "s16": 0.0,
+      "s17": 1.568191074719531,
+      "s18": 0.0,
+      "s19": 0.0,
+      "s20": 0.58266125446643,
+      "s21": 5.231356767881545
+    },
+    "maximum_additivity_error": 2.8421709430404007e-13
+  },
+  "data_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+  "schema_version": 1,
+  "dataset": "NASA C-MAPSS FD001",
+  "horizon_cycles": 30,
+  "classical_version": "fd001-classical-v1-bb72b32ba292",
+  "deep_version": "fd001-deep-v1",
+  "models": {
+    "threshold": {
+      "label": "Individual sensor thresholds",
+      "task": "warning",
+      "precision": 0.6437768240343348,
+      "recall": 0.7258064516129032,
+      "f1": 0.6823351023502654,
+      "pr_auc": 0.7922219996731795,
+      "threshold": 4.284254743788868,
+      "positive_prevalence": 0.16095534787123572,
+      "false_alarm_rate": 0.07704207920792079,
+      "false_alarm_cycles": 249,
+      "negative_cycles": 3232,
+      "failure_units": 20,
+      "detected_units": 20,
+      "median_lead_cycles": 29.5,
+      "first_alert_too_early_units": 17,
+      "first_alert_in_window_units": 3,
+      "missed_advance_warning_units": 0
+    },
+    "mahalanobis": {
+      "label": "Joint sensor distance",
+      "task": "warning",
+      "precision": 0.6246290801186943,
+      "recall": 0.6790322580645162,
+      "f1": 0.6506955177743431,
+      "pr_auc": 0.7713904314388038,
+      "threshold": 41.04614221903354,
+      "positive_prevalence": 0.16095534787123572,
+      "false_alarm_rate": 0.07827970297029703,
+      "false_alarm_cycles": 253,
+      "negative_cycles": 3232,
+      "failure_units": 20,
+      "detected_units": 20,
+      "median_lead_cycles": 30.0,
+      "first_alert_too_early_units": 15,
+      "first_alert_in_window_units": 5,
+      "missed_advance_warning_units": 0
+    },
+    "isolation_forest": {
+      "label": "Isolation Forest",
+      "task": "warning",
+      "precision": 0.633085896076352,
+      "recall": 0.9629032258064516,
+      "f1": 0.763915547024952,
+      "pr_auc": 0.9295006143013387,
+      "threshold": 0.5657026266758373,
+      "positive_prevalence": 0.16095534787123572,
+      "false_alarm_rate": 0.10705445544554455,
+      "false_alarm_cycles": 346,
+      "negative_cycles": 3232,
+      "failure_units": 20,
+      "detected_units": 20,
+      "median_lead_cycles": 30.0,
+      "first_alert_too_early_units": 16,
+      "first_alert_in_window_units": 4,
+      "missed_advance_warning_units": 0
+    },
+    "rf_risk": {
+      "label": "Random Forest risk",
+      "task": "warning",
+      "precision": 0.9217081850533808,
+      "recall": 0.8354838709677419,
+      "f1": 0.8764805414551607,
+      "pr_auc": 0.956176995106063,
+      "threshold": 0.5,
+      "positive_prevalence": 0.16095534787123572,
+      "false_alarm_rate": 0.013613861386138614,
+      "false_alarm_cycles": 44,
+      "negative_cycles": 3232,
+      "failure_units": 20,
+      "detected_units": 20,
+      "median_lead_cycles": 29.0,
+      "first_alert_too_early_units": 7,
+      "first_alert_in_window_units": 13,
+      "missed_advance_warning_units": 0
+    },
+    "combined_alert": {
+      "label": "Deployed combined alert",
+      "task": "warning",
+      "precision": 0.6610169491525424,
+      "recall": 0.8806451612903226,
+      "f1": 0.7551867219917012,
+      "pr_auc": 0.8551488279259959,
+      "threshold": 1.0,
+      "positive_prevalence": 0.16095534787123572,
+      "false_alarm_rate": 0.08663366336633663,
+      "false_alarm_cycles": 280,
+      "negative_cycles": 3232,
+      "failure_units": 20,
+      "detected_units": 20,
+      "median_lead_cycles": 30.0,
+      "first_alert_too_early_units": 16,
+      "first_alert_in_window_units": 4,
+      "missed_advance_warning_units": 0
+    },
+    "rf_rul": {
+      "label": "Random Forest RUL",
+      "task": "rul",
+      "mae": 22.978474806898962,
+      "rmse": 32.03544290176451
+    },
+    "age_rul": {
+      "label": "Median lifetime minus age",
+      "task": "rul",
+      "mae": 22.198078920041535,
+      "rmse": 29.799664253407016
+    },
+    "xgb_risk": {
+      "label": "XGBoost risk",
+      "task": "warning",
+      "precision": 0.9081272084805654,
+      "recall": 0.8290322580645161,
+      "f1": 0.866779089376054,
+      "pr_auc": 0.9535500250766141,
+      "threshold": 0.5,
+      "positive_prevalence": 0.16095534787123572,
+      "false_alarm_rate": 0.01608910891089109,
+      "false_alarm_cycles": 52,
+      "negative_cycles": 3232,
+      "failure_units": 20,
+      "detected_units": 20,
+      "median_lead_cycles": 29.0,
+      "first_alert_too_early_units": 9,
+      "first_alert_in_window_units": 11,
+      "missed_advance_warning_units": 0
+    },
+    "xgb_rul": {
+      "label": "XGBoost RUL",
+      "task": "rul",
+      "mae": 22.829501547979294,
+      "rmse": 31.22713390841243
+    },
+    "ridge_forecast": {
+      "label": "Ridge forecast",
+      "task": "forecast",
+      "transitions": 3832,
+      "per_sensor": {
+        "s1": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s2": {
+          "mae": 0.243341773489251,
+          "rmse": 0.30757083529370943
+        },
+        "s3": {
+          "mae": 3.1648465090002427,
+          "rmse": 3.9651482222866936
+        },
+        "s4": {
+          "mae": 3.236568866408827,
+          "rmse": 4.059393864604017
+        },
+        "s5": {
+          "mae": 3.552713678800501e-15,
+          "rmse": 3.552713678800501e-15
+        },
+        "s6": {
+          "mae": 0.0004375749373908695,
+          "rmse": 0.0013725145884118438
+        },
+        "s7": {
+          "mae": 0.32673920018125,
+          "rmse": 0.40960759486032977
+        },
+        "s8": {
+          "mae": 0.024716635283481024,
+          "rmse": 0.032354420742667596
+        },
+        "s9": {
+          "mae": 3.551780948985191,
+          "rmse": 4.425336929309293
+        },
+        "s10": {
+          "mae": 4.440892098500626e-16,
+          "rmse": 4.440892098500626e-16
+        },
+        "s11": {
+          "mae": 0.08321976577563986,
+          "rmse": 0.10407399007091196
+        },
+        "s12": {
+          "mae": 0.24076520607604673,
+          "rmse": 0.30188669942390267
+        },
+        "s13": {
+          "mae": 0.025305266814700977,
+          "rmse": 0.03279411639582704
+        },
+        "s14": {
+          "mae": 2.765755204967309,
+          "rmse": 3.4530272062824374
+        },
+        "s15": {
+          "mae": 0.016190444054916358,
+          "rmse": 0.020276632292653442
+        },
+        "s16": {
+          "mae": 1.3877787807814457e-17,
+          "rmse": 1.3877787807814457e-17
+        },
+        "s17": {
+          "mae": 0.7662507130606198,
+          "rmse": 0.957696774208774
+        },
+        "s18": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s19": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s20": {
+          "mae": 0.07950982056656586,
+          "rmse": 0.1002598375658024
+        },
+        "s21": {
+          "mae": 0.04851155560861915,
+          "rmse": 0.060689046078408915
+        }
+      }
+    },
+    "persistence": {
+      "label": "Last reading carried forward",
+      "task": "forecast",
+      "transitions": 3832,
+      "per_sensor": {
+        "s1": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s2": {
+          "mae": 0.3429906054279728,
+          "rmse": 0.4301319164549803
+        },
+        "s3": {
+          "mae": 4.397332985386224,
+          "rmse": 5.587421696172212
+        },
+        "s4": {
+          "mae": 4.6053627348643005,
+          "rmse": 5.76632445128203
+        },
+        "s5": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s6": {
+          "mae": 0.0003653444676408459,
+          "rmse": 0.00191139861787324
+        },
+        "s7": {
+          "mae": 0.44978340292275515,
+          "rmse": 0.5675938804747638
+        },
+        "s8": {
+          "mae": 0.03394572025051929,
+          "rmse": 0.04284323514272029
+        },
+        "s9": {
+          "mae": 4.802554801670159,
+          "rmse": 5.990228444851104
+        },
+        "s10": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s11": {
+          "mae": 0.11620302713987475,
+          "rmse": 0.145691694812606
+        },
+        "s12": {
+          "mae": 0.33486691022964493,
+          "rmse": 0.4181194540685273
+        },
+        "s13": {
+          "mae": 0.03441022964509339,
+          "rmse": 0.043627288390131067
+        },
+        "s14": {
+          "mae": 3.6009759916492605,
+          "rmse": 4.499148417451308
+        },
+        "s15": {
+          "mae": 0.02249180584551149,
+          "rmse": 0.028477189256195818
+        },
+        "s16": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s17": {
+          "mae": 1.0224425887265136,
+          "rmse": 1.3399280197537051
+        },
+        "s18": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s19": {
+          "mae": 0.0,
+          "rmse": 0.0
+        },
+        "s20": {
+          "mae": 0.11265657620041761,
+          "rmse": 0.14152410035471294
+        },
+        "s21": {
+          "mae": 0.06938509916492687,
+          "rmse": 0.08618894809060212
+        }
+      },
+      "normalized_mae": 0.4998987019062042,
+      "normalized_rmse": 0.747488796710968,
+      "sensor_metrics_native_units": {
+        "s2": {
+          "mae": 0.34299108386039734,
+          "rmse": 0.43013232946395874
+        },
+        "s3": {
+          "mae": 4.39733362197876,
+          "rmse": 5.587421894073486
+        },
+        "s4": {
+          "mae": 4.6053619384765625,
+          "rmse": 5.766324520111084
+        },
+        "s6": {
+          "mae": 0.00036535284016281366,
+          "rmse": 0.0019114423776045442
+        },
+        "s7": {
+          "mae": 0.4497836232185364,
+          "rmse": 0.5675942301750183
+        },
+        "s8": {
+          "mae": 0.033932678401470184,
+          "rmse": 0.042826902121305466
+        },
+        "s9": {
+          "mae": 4.802550792694092,
+          "rmse": 5.9902215003967285
+        },
+        "s11": {
+          "mae": 0.11620300263166428,
+          "rmse": 0.14569169282913208
+        },
+        "s12": {
+          "mae": 0.3348674774169922,
+          "rmse": 0.4181198179721832
+        },
+        "s13": {
+          "mae": 0.03441000357270241,
+          "rmse": 0.04362655058503151
+        },
+        "s14": {
+          "mae": 3.6009721755981445,
+          "rmse": 4.499146461486816
+        },
+        "s15": {
+          "mae": 0.022491808980703354,
+          "rmse": 0.02847718819975853
+        },
+        "s17": {
+          "mae": 1.0224425792694092,
+          "rmse": 1.3399280309677124
+        },
+        "s20": {
+          "mae": 0.11265657097101212,
+          "rmse": 0.1415240615606308
+        },
+        "s21": {
+          "mae": 0.06938506662845612,
+          "rmse": 0.08618892729282379
+        }
+      }
+    },
+    "autoencoder": {
+      "label": "Autoencoder",
+      "task": "warning",
+      "precision": 0.6803874092009685,
+      "recall": 0.9064516129032258,
+      "f1": 0.7773167358229599,
+      "pr_auc": 0.8884306662858373,
+      "threshold": 1.0353940725326538,
+      "positive_prevalence": 0.16095534787123572,
+      "false_alarm_rate": 0.08168316831683169,
+      "false_alarm_cycles": 264,
+      "negative_cycles": 3232,
+      "failure_units": 20,
+      "detected_units": 20,
+      "median_lead_cycles": 30.0,
+      "first_alert_too_early_units": 15,
+      "first_alert_in_window_units": 5,
+      "missed_advance_warning_units": 0
+    },
+    "lstm_rul": {
+      "label": "LSTM RUL",
+      "task": "rul",
+      "mae": 26.301483489518844,
+      "rmse": 37.44396269049397
+    },
+    "lstm_forecast": {
+      "label": "LSTM forecast",
+      "task": "forecast",
+      "normalized_mae": 0.3838237226009369,
+      "normalized_rmse": 0.5498010516166687,
+      "sensor_metrics_native_units": {
+        "s2": {
+          "mae": 0.250357061624527,
+          "rmse": 0.31542885303497314
+        },
+        "s3": {
+          "mae": 3.2382354736328125,
+          "rmse": 4.062592029571533
+        },
+        "s4": {
+          "mae": 3.354599714279175,
+          "rmse": 4.215348243713379
+        },
+        "s6": {
+          "mae": 0.0004704451421275735,
+          "rmse": 0.0013848263770341873
+        },
+        "s7": {
+          "mae": 0.33450374007225037,
+          "rmse": 0.42027732729911804
+        },
+        "s8": {
+          "mae": 0.025585707277059555,
+          "rmse": 0.03237675875425339
+        },
+        "s9": {
+          "mae": 4.197977066040039,
+          "rmse": 5.228664875030518
+        },
+        "s11": {
+          "mae": 0.08691318333148956,
+          "rmse": 0.10869525372982025
+        },
+        "s12": {
+          "mae": 0.249317929148674,
+          "rmse": 0.3115467429161072
+        },
+        "s13": {
+          "mae": 0.026128971949219704,
+          "rmse": 0.03302186354994774
+        },
+        "s14": {
+          "mae": 3.271294355392456,
+          "rmse": 4.08766508102417
+        },
+        "s15": {
+          "mae": 0.01657683216035366,
+          "rmse": 0.020817618817090988
+        },
+        "s17": {
+          "mae": 0.7866074442863464,
+          "rmse": 0.9847173690795898
+        },
+        "s20": {
+          "mae": 0.08092160522937775,
+          "rmse": 0.10231649875640869
+        },
+        "s21": {
+          "mae": 0.05005402863025665,
+          "rmse": 0.06253896653652191
+        }
+      }
+    }
+  },
+  "forecast_scored_origins": 3832
+}

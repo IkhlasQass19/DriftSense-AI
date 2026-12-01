@@ -1,0 +1,17 @@
+{
+  "version": "fd001-classical-v1",
+  "seed": 42,
+  "window": 8,
+  "horizon": 30,
+  "healthy_cycles": 20,
+  "healthy_quantile": 0.99,
+  "risk_threshold": 0.5,
+  "interval_coverage": 0.90,
+  "forest_trees": 48,
+  "forest_depth": 8,
+  "isolation_trees": 80,
+  "xgb_trees": 80,
+  "optuna_trials": 6,
+  "ridge_alpha": 25,
+  "explanation_examples": 160
+}

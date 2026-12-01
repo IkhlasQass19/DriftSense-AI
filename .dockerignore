@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!driftsense/
+!driftsense/*.py
+!configs/
+!configs/*.json
+!artifacts/
+!artifacts/**/*
+!reports/
+!reports/*.json
+**/__pycache__

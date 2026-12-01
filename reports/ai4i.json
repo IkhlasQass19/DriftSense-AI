@@ -1,0 +1,64 @@
+{
+  "dataset": "UCI AI4I 2020",
+  "source_csv_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "config": {
+    "seed": 42,
+    "train_last_udi": 6000,
+    "calibration_last_udi": 8000,
+    "forest": {
+      "n_estimators": 120,
+      "max_depth": 10,
+      "min_samples_leaf": 3,
+      "n_jobs": 1
+    }
+  },
+  "target": "failure at current observation",
+  "input_columns": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "splits": {
+    "train": {
+      "rows": 6000,
+      "failures": 255
+    },
+    "calibration": {
+      "rows": 2000,
+      "failures": 45
+    },
+    "test": {
+      "rows": 2000,
+      "failures": 39
+    }
+  },
+  "models": {
+    "logistic": {
+      "threshold": 0.2842373959612627,
+      "precision": 0.8333333333333334,
+      "recall": 0.1282051282051282,
+      "f1": 0.2222222222222222,
+      "pr_auc": 0.4030426114583089,
+      "false_alarm_rate": 0.0005099439061703213,
+      "tp": 5,
+      "fp": 1,
+      "tn": 1960,
+      "fn": 34
+    },
+    "forest": {
+      "threshold": 0.3136662139603316,
+      "precision": 0.7575757575757576,
+      "recall": 0.6410256410256411,
+      "f1": 0.6944444444444444,
+      "pr_auc": 0.6885781545909024,
+      "false_alarm_rate": 0.00407955124936257,
+      "tp": 25,
+      "fp": 8,
+      "tn": 1953,
+      "fn": 14
+    }
+  }
+}

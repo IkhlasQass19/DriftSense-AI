@@ -1,0 +1,60 @@
+name: driftsense
+x-backend: &backend
+  image: driftsense-api:local
+  build:
+    context: .
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: driftsense
+      POSTGRES_USER: driftsense
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+    volumes:
+      - predictions:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U driftsense -d driftsense"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  replay-data:
+    <<: *backend
+    command: ["python", "-m", "driftsense.prepare_replay"]
+    volumes:
+      - readings:/app/data
+  api:
+    <<: *backend
+    depends_on:
+      postgres: {condition: service_healthy}
+      replay-data: {condition: service_completed_successfully}
+    environment:
+      DATABASE_URL: postgresql://driftsense:${POSTGRES_PASSWORD}@postgres:5432/driftsense
+      ARTIFACT_DIR: artifacts/classical
+      REPLAY_PATH: data/demo.csv
+      REPORT_PATH: reports/comparison.json
+    volumes:
+      - readings:/app/data:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3).read()"]
+      start_period: 120s
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  showcase:
+    image: driftsense-api:local
+    command: ["python", "-m", "driftsense.showcase", "--url", "http://api:8000"]
+    depends_on:
+      api: {condition: service_healthy}
+  dashboard:
+    build: ./dashboard
+    environment:
+      API_ORIGIN: http://api:8000
+    depends_on:
+      showcase: {condition: service_completed_successfully}
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  readings:
+  predictions:
