@@ -4,6 +4,12 @@ Can a group of sensors reveal a fault while every individual reading is still wi
 
 On **engine 28 at cycle 137**, the joint sensor distance crossed its warning threshold **28 cycles before simulated failure**. All individual sensors were still inside their calibrated bands. Across 20 held-out engines, this happened on 39 pre-failure cycles across five engines. The joint detector also raised 80 alarms outside the 30-cycle warning horizon. The dashboard opens on engine 28 so you can inspect the readings behind that tradeoff. [Experiment report (PDF)](reports/DriftSense-Results.pdf) · [Results by detector](reports/results.md)
 
+## Demo preview
+
+![Engine 28 historical replay with sensor telemetry, remaining-life estimates and SHAP prediction drivers.](docs/monitor.png)
+
+Engine 28 historical replay with sensor telemetry, remaining-life estimates and SHAP prediction drivers. [Desktop and mobile gallery](docs/screenshots.md).
+
 ## Run the example
 
 From the project root, use Docker Compose v2 and Python 3. The first command generates a local database password if you do not already have a `.env` file.
